@@ -5,9 +5,11 @@ const { readState, writeState, readCatalog, filterCatalog, safePart } = require(
 const root = path.resolve(__dirname, '..');
 const data = readCatalog(JSON.parse(fs.readFileSync(path.join(root, 'data/catalog.json'), 'utf8')));
 for (const item of data) {
-  const source = fs.readFileSync(path.join(root, item.file));
-  assert.equal(source.subarray(0, 5).toString(), '%PDF-', item.file + ' must be a PDF');
-  if (item.bytes) assert.equal(source.length, item.bytes, item.file + ' does not match catalog byte count');
+  for (const version of item.editions || [item]) {
+    const source = fs.readFileSync(path.join(root, version.file));
+    assert.equal(source.subarray(0, 5).toString(), '%PDF-', version.file + ' must be a PDF');
+    if (version.bytes) assert.equal(source.length, version.bytes, version.file + ' does not match catalog byte count');
+  }
   if (item.page) assert.ok(fs.existsSync(path.join(root, item.page, 'index.html')), item.page + ' is missing');
 }
 const forTest = [
@@ -30,4 +32,12 @@ for (const p of ['https://example.com/test.pdf', '../test.pdf','test/../a.pdf','
 assert.throws(() => readCatalog([{...forTest[0],dateAdded:'2026-02-31'}]));
 assert.throws(() => readCatalog([forTest[0],forTest[0]]));
 assert.throws(() => readCatalog([{...forTest[0],file:'../outside.pdf'}]));
+const editions = [
+  {label:'无答案版',file:'practice.pdf',pages:6,bytes:30},
+  {label:'逐题解答版',file:'pract-sols.pdf',pages:7,bytes:40}
+];
+assert.doesNotThrow(() => readCatalog([{...forTest[0],editions}]));
+assert.throws(() => readCatalog([{...forTest[0],editions:editions.map(e => ({...e,file:'practice.pdf'}))}]));
+assert.throws(() => readCatalog([{...forTest[0],editions:[editions[0],{...editions[1],file:'../outside.pdf'}]}]));
+assert.throws(() => readCatalog([{...forTest[0],editions:[editions[0],{...editions[1],pages:0}]}]));
 console.log('Catalog validation passed (' + data.length + ' live records); search, filters, sort, state round-trip and path validation passed.');

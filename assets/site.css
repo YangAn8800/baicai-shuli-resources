@@ -126,3 +126,6 @@ h1,h2,h3,p{margin:0}svg{display:block}
   .pdf-actions{width:100%}
   .pdf-actions .button{flex:1 0 auto;padding-inline:12px}
 }
+
+/* Keep each print edition visually separate on the shared detail page. */
+.download-box + .download-box {margin-top:12px}

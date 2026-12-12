@@ -30,6 +30,7 @@ GitHub Pages 从 `main` 根目录发布。站点用原生 HTML、CSS 和 JavaScr
 | `pages`、`paperSize`、`bytes` | 可选，页数、纸型、大小 |
 | `downloadName` | 可选，下载时建议使用的文件名 |
 | `page` | 通常不填。只用于保留旧的独立详情页地址，例如 `2021-math/` |
+| `editions` | 同一资源的多个 PDF 版本。每个版本填写 `label`、`file`、`pages`、`bytes` 和可选的 `paperSize`、`downloadName`，主 `file` 须在其中。 |
 
 ## 本地预览
 

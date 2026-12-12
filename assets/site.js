@@ -40,6 +40,15 @@
         || !Array.isArray(a.tags) || a.tags.some((tag) => typeof tag !== 'string' || !tag.trim())
         || !validDate(a.dateAdded) || !safePart(a.file) || !/\.pdf$/i.test(a.file)
         || (a.page && !safePart(a.page))) throw new Error('有资料条目缺少必要字段或格式不正确');
+      if (a.editions !== undefined) {
+        if (!Array.isArray(a.editions) || a.editions.length < 2 || a.editions.length > 8
+          || a.editions.some(e => !e || typeof e.label !== 'string' || !e.label.trim()
+            || !safePart(e.file) || !/\.pdf$/i.test(e.file)
+            || !Number.isSafeInteger(e.pages) || e.pages <= 0
+            || !Number.isSafeInteger(e.bytes) || e.bytes <= 0)
+          || new Set(a.editions.map(e => e.file.toLowerCase())).size !== a.editions.length
+          || !a.editions.some(e => e.file === a.file)) throw new Error('资料版本的格式不正确');
+      }
       ids.add(a.id);
     }
     return raw;
@@ -177,6 +186,28 @@
       : '约 ' + Math.ceil(a.bytes / 1024) + ' KB');
     return notes.join(' · ');
   }
+  function downloadBox(version, id) {
+    const box = el('div', 'download-box');
+    const desc = el('div', null);
+    desc.append(el('strong', null, version.label || '打印版 PDF'));
+    if (sizeNote(version)) desc.append(el('p', null, sizeNote(version)));
+    const fileUrl = new URL(version.file, root);
+    const preview = el('a', 'button preview', '预览 PDF');
+    preview.href = fileUrl.href;
+    preview.target = '_blank';
+    preview.rel = 'noopener';
+    preview.setAttribute('aria-label', version.label ? '预览' + version.label + ' PDF（新标签页）' : '预览 PDF（新标签页）');
+    const button = el('a', 'button download', '下载 PDF');
+    button.href = fileUrl.href;
+    button.download = version.downloadName || id + '.pdf';
+    if (version.label) button.setAttribute('aria-label', '下载' + version.label + ' PDF');
+    const actions = el('div', 'pdf-actions');
+    actions.setAttribute('role', 'group');
+    actions.setAttribute('aria-label', version.label ? version.label + ' PDF 操作' : 'PDF 操作');
+    actions.append(preview, button);
+    box.append(desc, actions);
+    return box;
+  }
   function detailView(data) {
     const a = data.find((item) => item.id === (document.body.dataset.articleId ||
       new URLSearchParams(location.search).get('id')));
@@ -189,30 +220,15 @@
     const meta = el('p', 'detail-meta');
     const date = el('span', null, '收录：');
     date.append(formatTime(a.dateAdded)); meta.append(date);
-    if (a.pages) meta.append(el('span', null, a.pages + ' 页' + (a.paperSize ? ' ' + a.paperSize : '')));
+    if (a.editions) meta.append(el('span', null, a.editions.length + ' 个版本'));
+    else if (a.pages) meta.append(el('span', null, a.pages + ' 页' + (a.paperSize ? ' ' + a.paperSize : '')));
     meta.append(el('span', null, a.format || 'PDF'));
-    const box = el('div', 'download-box');
-    const desc = el('div', null);
-    desc.append(el('strong', null, '打印版 PDF'));
-    if (sizeNote(a)) desc.append(el('p', null, sizeNote(a)));
-    const fileUrl = new URL(a.file, root);
-    const preview = el('a', 'button preview', '预览 PDF');
-    preview.href = fileUrl.href;
-    preview.target = '_blank';
-    preview.rel = 'noopener';
-    preview.setAttribute('aria-label', '预览 PDF（新标签页）');
-    const button = el('a', 'button download', '下载 PDF');
-    button.href = fileUrl.href;
-    button.download = a.downloadName || a.id + '.pdf';
-    const actions = el('div', 'pdf-actions');
-    actions.setAttribute('role', 'group');
-    actions.setAttribute('aria-label', 'PDF 操作');
-    actions.append(preview, button);
-    box.append(desc, actions);
     info.replaceChildren(el('p', 'label', a.category), el('h1', null, a.title), meta, tagList(a, true),
       el('h2', null, '资料简介'), el('p', null, a.description || a.summary));
     if (a.source) info.append(el('p', 'detail-source', a.source));
-    info.append(box, el('p', 'mobile-note', '如果微信内无法预览或保存，请用右上角菜单在浏览器中打开。'));
+    if (a.editions) info.append(el('h2', null, '试卷版本'));
+    for (const version of a.editions || [a]) info.append(downloadBox(version, a.id));
+    info.append(el('p', 'mobile-note', '如果微信内无法预览或保存，请用右上角菜单在浏览器中打开。'));
   }
   const mode = document.body.dataset.view;
   if (mode === 'detail') {

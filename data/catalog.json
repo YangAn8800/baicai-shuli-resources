@@ -23,23 +23,43 @@
   },
   {
     "id": "2026-haidian-senior3-midterm-math",
-    "title": "2026 年北京海淀高三上学期期中数学（含答案）",
+    "title": "2026 年北京海淀高三上学期期中数学",
     "category": "高中数学",
     "tags": [
       "期中试卷",
       "试卷",
       "圆锥曲线",
-      "导数"
+      "导数",
+      "逐题解答"
     ],
     "dateAdded": "2026-12-12",
-    "summary": "海淀区 2026—2027 学年第一学期高三数学期中练习，附参考答案。",
-    "description": "2026 年 11 月海淀区高三数学期中练习。试卷 6 页、满分 150 分、限时 120 分钟。附件为用户提供的 15 页汇编 PDF，包含参考答案，保留原有来源标识。可结合第 17 题第（Ⅰ）问的抛物线拓展和第 20 题的导数切线专题复习。",
-    "source": "试题来源：海淀区 2026—2027 学年第一学期期中练习（高三数学）；PDF 汇编：北京高考在线。",
+    "summary": "海淀区高三期中练习，提供无答案卷与逐题解答卷。均为无水印的 A4 重排版。",
+    "description": "海淀区 2026—2027 学年第一学期期中练习，2026 年 11 月。全卷共 21 题，满分 150 分，限时 120 分钟。无答案版适合打印练习；解答版在每道题下附完整解答，两版的题干、选项和图表一致。",
+    "source": "试题来源：海淀区 2026—2027 学年第一学期期中练习（高三数学）；正文和图表均重新排版。",
     "badge": "PDF",
     "format": "PDF",
-    "pages": 15,
-    "bytes": 4101067,
+    "pages": 10,
+    "bytes": 167858,
     "file": "files/2026-haidian-senior3-midterm-math.pdf",
-    "downloadName": "2026北京海淀高三上期中数学_含答案.pdf"
+    "downloadName": "海淀高三上学期期中数学_逐题解答版.pdf",
+    "paperSize": "A4",
+    "editions": [
+      {
+        "label": "无答案版",
+        "file": "files/2026-haidian-senior3-midterm-math-paper.pdf",
+        "pages": 6,
+        "paperSize": "A4",
+        "bytes": 122478,
+        "downloadName": "海淀高三上学期期中数学_无答案版.pdf"
+      },
+      {
+        "label": "逐题解答版",
+        "file": "files/2026-haidian-senior3-midterm-math.pdf",
+        "pages": 10,
+        "paperSize": "A4",
+        "bytes": 167858,
+        "downloadName": "海淀高三上学期期中数学_逐题解答版.pdf"
+      }
+    ]
   }
 ]
