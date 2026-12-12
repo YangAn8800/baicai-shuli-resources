@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<title>资料管理 · 白菜数理</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="core.js"></script>
+<script defer src="editor.js"></script>
+</head>
+<body>
+<header class="site"><div class="wrap nav"><a href="../">白菜数理 <small>资料库</small></a><a href="../">返回读者端 ↗</a></div></header>
+<main class="wrap">
+  <section class="intro">
+    <p class="kicker">白 菜 数 理 / 维 护 工 具</p>
+    <h1>资料管理</h1>
+    <p>填写资料、预览读者看到的内容，再导出可提交到 GitHub 的文件。</p>
+    <p class="note"><strong>仅在当前页面暂存。</strong>表单和 PDF 不会上传；关闭或刷新页面前请先导出。导出不等于上线。</p>
+  </section>
+  <p id="status" role="status">正在加载线上目录…</p>
+  <div class="layout">
+    <section class="panel directory" aria-labelledby="directory-title">
+      <div class="section-head"><h2 id="directory-title">资料目录</h2><button type="button" id="add" disabled>新增资料</button></div>
+      <label class="filter">查找资料<input type="search" id="filter" placeholder="按标题、编号或标签"></label>
+      <ul id="catalog"></ul>
+      <label class="import">没有连上目录？可导入已有的 catalog.json<input type="file" id="import" accept=".json,application/json"></label>
+    </section>
+    <section class="panel edit" aria-labelledby="edit-title">
+      <h2 id="edit-title">新增资料</h2>
+      <form id="editor">
+        <fieldset id="fields" disabled>
+          <div class="fields">
+            <label>标题<input name="title" required maxlength="120" placeholder="例如 海淀高三期中数学"></label>
+            <label>分类<input name="category" required maxlength="40" list="categories" placeholder="例如 高中数学"></label>
+            <datalist id="categories"></datalist>
+            <label>资料编号<input name="id" required maxlength="80" pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="2026-haidian-math" spellcheck="false"><small>编号用于生成固定链接，保存后不可改。</small></label>
+            <label>收录日期<input name="dateAdded" type="date" required></label>
+            <label class="wide">标签<input name="tags" placeholder="期中试卷，导数"><small>用逗号分隔。</small></label>
+            <label class="wide">列表简介<textarea required name="summary" maxlength="300" rows="2"></textarea></label>
+            <label class="wide">详细介绍（选填）<textarea name="description" maxlength="2400" rows="3"></textarea></label>
+            <label class="wide">来源（选填）<input name="source" maxlength="400"></label>
+            <label class="wide" id="pdf-label">PDF 文件<input name="pdf" type="file" accept=".pdf,application/pdf" required><small>单份不超过 20 MB；新文件放在 files/ 下。</small></label>
+            <p class="wide file-path" id="locked-file" hidden></p>
+          </div>
+          <div class="actions"><button type="submit" class="primary">保存到暂存区</button><button type="button" id="preview">预览这一条</button></div>
+        </fieldset>
+      </form>
+      <p id="error" role="alert" hidden></p>
+      <section id="preview-area" class="preview" aria-labelledby="preview-heading" hidden>
+        <p class="kicker">读者端预览</p>
+        <p id="preview-meta" class="muted"></p>
+        <h3 id="preview-heading"></h3>
+        <p id="preview-summary"></p>
+        <p id="preview-source" class="muted" hidden></p>
+        <a id="preview-pdf" target="_blank" rel="noopener noreferrer">打开 PDF ↗</a>
+      </section>
+    </section>
+  </div>
+  <section class="panel publish">
+    <div><h2>导出待提交文件</h2>
+    <p id="export-state" class="muted">还没有本次暂存的改动。</p>
+    <p>解压后，按包内路径把文件提交到 GitHub 仓库。只替换 <code>data/catalog.json</code> 并加入包内新增 PDF。提交前请确认线上目录没有其他新改动。</p></div>
+    <div class="actions"><button type="button" id="export" class="primary" disabled>下载变更 ZIP</button><a href="https://github.com/YangAn8800/baicai-shuli-resources" target="_blank" rel="noopener noreferrer">打开 GitHub 仓库 ↗</a></div>
+  </section>
+</main>
+</body>
+</html>
