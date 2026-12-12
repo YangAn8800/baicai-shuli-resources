@@ -3,7 +3,7 @@
 [hidden]{display:none!important}
 body{margin:0}
 a{color:#174fd1;text-underline-offset:.22em}
-button,input,textarea{font:inherit;color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
 button{background:#fff;border:1px solid #aec2e9;border-radius:.55rem;padding:.46rem .77rem;cursor:pointer}
 button:hover:not(:disabled){background:#ecf3ff}
 button:disabled{opacity:.53;cursor:default}
@@ -29,7 +29,7 @@ h2{font-size:1.19rem;margin:0 0 .7rem}
 .filter{margin-top:.7rem}
 label{display:grid;gap:.24rem;font-size:.9rem}
 small,.muted,.file-path{color:var(--muted)}
-input,textarea{width:100%;min-width:0;border:1px solid #bfceed;border-radius:.45rem;padding:.5rem .55rem;background:#f9fbff}
+input,textarea,select{width:100%;min-width:0;border:1px solid #bfceed;border-radius:.45rem;padding:.5rem .55rem;background:#f9fbff}
 input[readonly]{background:#edf2fb}
 input[type=file]{max-width:100%;font-size:.86rem}
 textarea{resize:vertical}
@@ -40,6 +40,9 @@ textarea{resize:vertical}
 fieldset{border:0;margin:0;padding:0;min-width:0}
 .fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.75rem}
 .wide{grid-column:1/-1}
+.generated-title{display:grid;gap:.22rem;padding:.65rem .8rem;border-radius:.55rem;background:#ecf3ff;overflow-wrap:anywhere}
+.generated-title span{font-size:.83rem;color:var(--muted)}
+.generated-title output{font-weight:700;color:#11399d}
 .file-path,code{overflow-wrap:anywhere}
 .actions{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap;margin-top:.85rem}
 #error{color:#a12841;border-left:.25rem solid #a12841;background:#fff4f5;padding:.5rem .75rem}

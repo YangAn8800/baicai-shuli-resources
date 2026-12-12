@@ -1,9 +1,10 @@
 /* No network calls; used by the editor and its offline tests. */
 (function (root, make) {
-  const api = make();
+  const C = typeof module === 'object' && module.exports ? require('../assets/site.js') : root.BaicaiCatalog;
+  const api = make(C);
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.CatalogEditor = api;
-})(globalThis, () => {
+})(globalThis, C => {
   'use strict';
   const idOK = v => typeof v === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v) && v.length <= 80;
   const pathOK = v => typeof v === 'string' && v.endsWith('.pdf') &&
@@ -16,8 +17,8 @@
     return Number.isFinite(d.valueOf()) && d.toISOString().slice(0, 10) === v;
   };
   const maxPdf = 20 * 1024 * 1024;
-  const required = ['title', 'category', 'summary'];
-  const maxLengths = {title:120, category:40, summary:300, description:2400, source:400};
+  const required = ['title', 'summary'];
+  const maxLengths = {title:120, summary:300, description:2400, source:400};
   function textValue(v, label, key) {
     if (typeof v !== 'string' || !v.trim() && required.includes(key)) throw Error('请填写' + label + '。');
     const t = v.trim();
@@ -25,13 +26,12 @@
     return t;
   }
   function validateCatalog(value) {
-    if (!Array.isArray(value)) throw Error('资料目录必须是数组。');
+    C.readCatalog(value);
     const ids = new Set(), files = new Set();
     for (const a of value) {
       if (!a || !idOK(a.id) || ids.has(a.id) || !pathOK(a.file) || files.has(a.file.toLowerCase()) ||
         !dateOK(a.dateAdded) || (a.page && !pageOK(a.page)) ||
-        required.some(k => typeof a[k] !== 'string' || !a[k].trim()) ||
-        !Array.isArray(a.tags) || a.tags.some(t => typeof t !== 'string' || !t.trim())) {
+        required.some(k => typeof a[k] !== 'string' || !a[k].trim())) {
         throw Error('目录包含重复编号、重复文件路径或格式不正确的条目。');
       }
       ids.add(a.id); files.add(a.file.toLowerCase());
@@ -53,13 +53,28 @@
     const path = prev ? prev.file : 'files/' + id + '.pdf';
     if (!prev && catalog.some(a => a.id === id || a.file.toLowerCase() === path)) throw Error('编号或 PDF 路径已存在，请换一个编号。');
     if (!dateOK(values.dateAdded)) throw Error('请填写有效的收录日期。');
-    const tags = [...new Set(values.tags.split(/[,，、\n]+/).map(t => t.trim()).filter(Boolean))];
-    if (tags.length > 12 || tags.some(t => t.length > 40)) throw Error('最多填写 12 个标签，每个不超过 40 字。');
+    const exam = values.kind === 'exam' ? C.makeExam(values) : null;
+    const title = exam ? C.examTitle(exam) : textValue(values.title, '标题', 'title');
     const entry = {
       ...(prev || {id, file:path, format:'PDF', badge:'PDF', downloadName:id+'.pdf'}),
-      title:textValue(values.title, '标题', 'title'), category:textValue(values.category, '分类', 'category'),
-      summary:textValue(values.summary, '简介', 'summary'), tags, dateAdded:values.dateAdded
+      title, summary:textValue(values.summary, '简介', 'summary'), dateAdded:values.dateAdded
     };
+    if (exam) {
+      entry.exam = exam;
+      if (/^高[一二三]$/.test(exam.grade)) entry.category = '高中' + exam.subject;
+      else delete entry.category;
+      if (!entry.tags) entry.tags = [];
+      if (entry.editions) {
+        entry.editions = entry.editions.map(e => ({...e, downloadName:title + '_' + e.label + '.pdf'}));
+        entry.downloadName = entry.editions.find(e => e.file === entry.file).downloadName;
+      } else {
+        const previousSuffix = prev?.downloadName?.match(/(_[^_]+)\.pdf$/i)?.[1] || '';
+        entry.downloadName = title + previousSuffix + '.pdf';
+      }
+    } else {
+      delete entry.exam;
+      if (prev?.exam) delete entry.category;
+    }
     for (const [k, label] of [['description','详细介绍'],['source','来源']]) {
       const s = textValue(values[k] || '', label, k);
       if (s) entry[k] = s; else delete entry[k];

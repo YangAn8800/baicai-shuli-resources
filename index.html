@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f3f7ff">
-<meta name="description" content="白菜数理公开资料库。按标题、科目、标签查找高中数理试卷、讲义与解答。">
+<meta name="description" content="白菜数理公开资料库。按时间、地点、年级、阶段和学科查找试卷与解答。">
 <title>白菜数理 · 资料库</title>
 <link rel="icon" type="image/svg+xml" href="./assets/book.svg?v=blue1">
-<link rel="stylesheet" href="./assets/site.css?v=blue2">
-<script src="./assets/site.js?v=blue1" defer></script>
+<link rel="stylesheet" href="./assets/site.css?v=exam1">
+<script src="./assets/site.js?v=exam1" defer></script>
 </head>
 <body data-view="list">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -29,19 +29,24 @@
 <section class="library" id="library" aria-labelledby="library-title">
   <div class="library-head"><div><p class="label">资料目录</p><h1 id="library-title">查找资料</h1></div><p id="collection-count" class="library-total" hidden></p></div>
   <div class="filters" id="controls" hidden>
-    <label class="sr-only" for="search">搜索标题、科目或标签</label><div class="searchbox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5" stroke="currentColor" stroke-width="1.7"/><path d="m15 15 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input id="search" type="search" placeholder="搜标题、科目或标签" autocomplete="off" maxlength="100"></div>
-    <div class="facet-row"><span class="facet-label" id="category-label">分类</span><div class="chips" id="categories" role="group" aria-labelledby="category-label"></div></div>
-    <div class="facet-row"><span class="facet-label" id="tag-label">标签</span><div class="chips" id="tags" role="group" aria-labelledby="tag-label"></div></div>
+    <label class="sr-only" for="search">搜索试卷</label><div class="searchbox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5" stroke="currentColor" stroke-width="1.7"/><path d="m15 15 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input id="search" type="search" placeholder="搜试卷名称或关键词" autocomplete="off" maxlength="100"></div>
+    <div class="exam-facets" role="group" aria-label="试卷筛选">
+      <label for="facet-year">时间<select id="facet-year"><option value="">全部年份</option></select></label>
+      <label for="facet-location">地点<select id="facet-location"><option value="">全部地点</option></select></label>
+      <label for="facet-grade">年级<select id="facet-grade"><option value="">全部年级</option></select></label>
+      <label for="facet-stage">阶段<select id="facet-stage"><option value="">全部阶段</option></select></label>
+      <label for="facet-subject">学科<select id="facet-subject"><option value="">全部学科</option></select></label>
+    </div>
     <button class="reset-link" id="reset" type="button" hidden>清除筛选</button>
   </div>
   <div class="result-bar" tabindex="-1"><p id="result-count" role="status" aria-live="polite"></p><label for="sort" id="sort-wrap" hidden>排序 <select id="sort"><option value="newest">最新收录</option><option value="oldest">最早收录</option><option value="title">按标题</option></select></label></div>
   <div class="cards" id="results">
-    <a class="card" href="./detail.html?id=2026-haidian-senior3-midterm-math"><span class="card-icon" aria-hidden="true"><span>PDF</span></span><div class="card-main"><p class="card-meta"><span>高中数学</span><time datetime="2026-12-12">2026-12-12</time></p><h3>2026 年北京海淀高三上学期期中数学</h3><p>海淀区高三期中练习，提供无答案卷与逐题解答卷。均为无水印的 A4 重排版。</p><div class="card-tags"><span>期中试卷</span><span>逐题解答</span></div></div><span class="card-link">查看详情</span></a>
-    <a class="card" href="./2021-math/"><span class="card-icon" aria-hidden="true"><span>PDF</span></span><div class="card-main"><p class="card-meta"><span>高中数学</span><time datetime="2026-12-08">2026-12-08</time></p><h3>2021 数学模拟演练卷逐题解答</h3><p>原卷 22 题，逐题附解答。7 页 A4，适合打印对照。</p><div class="card-tags"><span>高考模拟</span><span>试卷</span><span>逐题解答</span></div></div><span class="card-link">查看详情</span></a>
+    <a class="card" href="./detail.html?id=2026-haidian-senior3-midterm-math"><span class="card-icon" aria-hidden="true"><span>PDF</span></span><div class="card-main"><p class="card-meta"><span>收录</span><time datetime="2026-12-12">2026-12-12</time></p><h3>2026海淀高三期中数学</h3><p>北京海淀高三上学期期中练习，提供无答案卷与逐题解答卷。均为无水印的 A4 重排版。</p><div class="card-tags"><span>2026年</span><span>海淀</span><span>高三</span><span>期中</span><span>数学</span></div></div><span class="card-link">查看详情</span></a>
+    <a class="card" href="./2021-math/"><span class="card-icon" aria-hidden="true"><span>PDF</span></span><div class="card-main"><p class="card-meta"><span>收录</span><time datetime="2026-12-08">2026-12-08</time></p><h3>2021八省高考模拟数学</h3><p>2021 年新高考八省联考数学模拟卷，22 题逐题附解答。7 页 A4，适合打印对照。</p><div class="card-tags"><span>2021年</span><span>八省</span><span>高三</span><span>高考模拟</span><span>数学</span></div></div><span class="card-link">查看详情</span></a>
   </div>
   <nav class="pagination" id="pagination" aria-label="资料分页" hidden></nav>
   <p class="load-note" id="load-note" hidden></p>
-  <noscript><p class="load-note">打开 JavaScript 后可使用搜索、分类和标签；仍可以直接打开上面的资料。</p></noscript>
+  <noscript><p class="load-note">打开 JavaScript 后可使用搜索及五项筛选；仍可以直接打开上面的资料。</p></noscript>
 </section>
 </main>
 <footer class="site-footer" id="contact">

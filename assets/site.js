@@ -9,23 +9,48 @@
   const normalize = (s) => clean(s).normalize('NFKC').toLowerCase();
   const safePart = (s) => typeof s === 'string' && /^[a-zA-Z0-9_-][a-zA-Z0-9_./-]*$/.test(s)
     && s.split('/').every((p, n, parts) => (p && p !== '.' && p !== '..') || (!p && n === parts.length - 1));
+  const FACETS = Object.freeze(Object.fromEntries([
+    ['year', '时间'], ['location', '地点'], ['grade', '年级'], ['stage', '阶段'], ['subject', '学科']
+  ]));
+  const FIELDS = Object.freeze(Object.keys(FACETS));
+  const isGaokao = stage => stage === '高考' || stage === '高考模拟';
+  function makeExam(values) {
+    const exam = Object.fromEntries(FIELDS.map(key => [key, clean(values?.[key])]));
+    if (isGaokao(exam.stage)) exam.grade = '高三';
+    if (!/^[1-9][0-9]{3}$/.test(exam.year)) throw new Error('考试年份请填写四位数字。');
+    for (const key of FIELDS.slice(1)) {
+      if (!exam[key] || exam[key].length > 24 || /[\r\n\t<>:"/\\|?*]/.test(exam[key])) {
+        throw new Error('请填写有效的' + FACETS[key] + '（最多 24 字）。');
+      }
+    }
+    return exam;
+  }
+  function examTitle(values) {
+    const m = makeExam(values);
+    return m.year + m.location + (isGaokao(m.stage) ? '' : m.grade) + m.stage + m.subject;
+  }
+  function examLabels(exam) {
+    return exam ? FIELDS.map(key => key === 'year' ? exam.year + '年' : exam[key]) : [];
+  }
   function readState(input) {
     const p = new URLSearchParams(input);
     const page = Number(p.get('page'));
-    return {
+    const legacySubject = clean(p.get('category')).match(/^高中(.+)$/)?.[1] || '';
+    const state = {
       page: Number.isSafeInteger(page) && page >= 1 ? page : 1,
-      q: clean(p.get('q')).slice(0, LIMIT),
-      category: clean(p.get('category')).slice(0, LIMIT),
-      tag: clean(p.get('tag')).slice(0, LIMIT),
+      q: [clean(p.get('q')), clean(p.get('tag'))].filter(Boolean).join(' ').slice(0, LIMIT),
       sort: validSort.has(p.get('sort')) ? p.get('sort') : 'newest'
     };
+    for (const key of FIELDS) {
+      state[key] = clean(p.get(key) || (key === 'subject' ? legacySubject : '')).slice(0, LIMIT);
+    }
+    return state;
   }
   function writeState(state) {
     const s = readState(new URLSearchParams(state));
     const p = new URLSearchParams();
     if (s.q) p.set('q', s.q);
-    if (s.category) p.set('category', s.category);
-    if (s.tag) p.set('tag', s.tag);
+    for (const key of FIELDS) if (s[key]) p.set(key, s[key]);
     if (s.sort !== 'newest') p.set('sort', s.sort);
     if (s.page > 1) p.set('page', String(s.page));
     return p.toString();
@@ -40,10 +65,17 @@
     const ids = new Set();
     for (const a of raw) {
       if (!a || typeof a.id !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(a.id)
-        || ids.has(a.id) || !clean(a.title) || !clean(a.category) || !clean(a.summary)
-        || !Array.isArray(a.tags) || a.tags.some((tag) => typeof tag !== 'string' || !tag.trim())
+        || ids.has(a.id) || typeof a.title !== 'string' || !clean(a.title)
+        || typeof a.summary !== 'string' || !clean(a.summary)
+        || (a.tags !== undefined && (!Array.isArray(a.tags) || a.tags.some(tag => typeof tag !== 'string' || !tag.trim())))
         || !validDate(a.dateAdded) || !safePart(a.file) || !/\.pdf$/i.test(a.file)
         || (a.page && !safePart(a.page))) throw new Error('有资料条目缺少必要字段或格式不正确');
+      if (a.exam !== undefined) {
+        const m = makeExam(a.exam);
+        if (!FIELDS.every(key => a.exam[key] === m[key]) || a.title !== examTitle(m)) {
+          throw new Error('试卷的标题或五项信息不符合命名规则');
+        }
+      }
       if (a.editions !== undefined) {
         if (!Array.isArray(a.editions) || a.editions.length < 2 || a.editions.length > 8
           || a.editions.some(e => !e || typeof e.label !== 'string' || !e.label.trim()
@@ -60,9 +92,9 @@
   function filterCatalog(data, state) {
     const words = normalize(state.q).split(/\s+/).filter(Boolean);
     return data.filter((a) => {
-      if (state.category && a.category !== state.category) return false;
-      if (state.tag && !a.tags.includes(state.tag)) return false;
-      const searchable = normalize([a.title, a.category, a.summary, a.description, a.source, a.dateAdded, ...a.tags].join(' '));
+      if (FIELDS.some(key => state[key] && a.exam?.[key] !== state[key])) return false;
+      const searchable = normalize([a.title, a.category, a.summary, a.description, a.source,
+        a.dateAdded, ...examLabels(a.exam), ...(a.tags || [])].join(' '));
       const compact = (value) => value.replace(/[\p{P}\p{Z}\s]/gu, '');
       const compactText = compact(searchable);
       return words.every((word) => searchable.includes(word) || (compact(word) && compactText.includes(compact(word))));
@@ -79,10 +111,17 @@
     const offset = (page - 1) * PER_PAGE;
     return {page, total, items: items.slice(offset, offset + PER_PAGE)};
   }
+  const api = Object.freeze({
+    FACETS, FIELDS, isGaokao, makeExam, examTitle, examLabels,
+    readState, writeState, readCatalog, filterCatalog, paginate, safePart
+  });
   if (typeof module === 'object' && module.exports) {
-    module.exports = { readState, writeState, readCatalog, filterCatalog, paginate, safePart };
+    module.exports = api;
     return;
   }
+  globalThis.BaicaiCatalog = api;
+  const mode = document.body?.dataset.view;
+  if (!['list','detail'].includes(mode) || (mode === 'list' && !document.querySelector('.exam-facets'))) return;
 
   const root = new URL('../', document.currentScript.src);
   const byId = (id) => document.getElementById(id);
@@ -97,10 +136,10 @@
     node.dateTime = iso;
     return node;
   }
-  function tagList(a, detail = false) {
-    const tags = el('div', detail ? 'card-tags detail-tags' : 'card-tags');
-    for (const tag of a.tags) tags.append(el('span', null, tag));
-    return tags;
+  function factList(a, detail = false) {
+    const facts = el('div', detail ? 'card-tags detail-tags' : 'card-tags');
+    for (const label of examLabels(a.exam)) facts.append(el('span', null, label));
+    return facts;
   }
   function toDetail(a, state) {
     const link = a.page ? new URL(a.page, root) : new URL('detail.html', root);
@@ -117,38 +156,33 @@
     figure.append(el('span', null, a.badge || a.format || 'PDF'));
     const main = el('div', 'card-main');
     const meta = el('p', 'card-meta');
-    meta.append(el('span', null, a.category), formatTime(a.dateAdded));
-    main.append(meta, el('h3', null, a.title), el('p', null, a.summary), tagList(a));
+    meta.append(el('span', null, '收录'), formatTime(a.dateAdded));
+    main.append(meta, el('h3', null, a.title), el('p', null, a.summary), factList(a));
     card.append(figure, main, el('span', 'card-link', '查看详情'));
     return card;
-  }
-  function choices(list, host, onClick, allText) {
-    const options = new Map();
-    for (const v of ['', ...list]) {
-      const b = el('button', 'chip', v || allText);
-      b.type = 'button';
-      b.addEventListener('click', () => onClick(v));
-      host.append(b); options.set(v, b);
-    }
-    return (current) => {
-      options.forEach((b, value) => b.setAttribute('aria-pressed', String(value === current)));
-    };
   }
   function listView(data) {
     const input = byId('search'), sort = byId('sort'), results = byId('results');
     const reset = byId('reset'), counts = byId('result-count');
     const pager = byId('pagination');
-    const categories = [...new Set(data.map((a) => a.category))].sort(collator.compare);
-    const tags = [...new Set(data.flatMap((a) => a.tags))].sort(collator.compare);
+    const selects = Object.fromEntries(FIELDS.map(key => [key, byId('facet-' + key)]));
+    const all = Object.fromEntries(FIELDS.map(key => {
+      const options = [...new Set(data.map(a => a.exam?.[key]).filter(Boolean))]
+        .sort(key === 'year' ? (a,b) => Number(b) - Number(a) : collator.compare);
+      for (const value of options) {
+        const option = el('option', null, key === 'year' ? value + '年' : value);
+        option.value = value;
+        selects[key].append(option);
+      }
+      selects[key].addEventListener('change', e => change({[key]: e.currentTarget.value}));
+      return [key, options];
+    }));
     const restore = () => {
       const s = readState(location.search);
-      if (!categories.includes(s.category)) s.category = '';
-      if (!tags.includes(s.tag)) s.tag = '';
+      for (const key of FIELDS) if (!all[key].includes(s[key])) s[key] = '';
       return s;
     };
     let state = restore();
-    const setCategory = choices(categories, byId('categories'), (category) => change({ category }), '全部分类');
-    const setTag = choices(tags, byId('tags'), (tag) => change({ tag }), '全部标签');
     function empty(resetFilters) {
       const box = el('div', 'empty-box');
       box.append(el('h3', null, data.length ? '没有符合条件的资料' : '资料整理中'),
@@ -200,8 +234,8 @@
       counts.textContent = count + (pageView.total > 1 ? ' · 第 ' + pageView.page + ' 页' : '');
       if (updateInput) input.value = state.q;
       sort.value = state.sort;
-      reset.hidden = !(state.q || state.category || state.tag || state.sort !== 'newest');
-      setCategory(state.category); setTag(state.tag);
+      reset.hidden = !(state.q || FIELDS.some(key => state[key]) || state.sort !== 'newest');
+      for (const key of FIELDS) selects[key].value = state[key];
       results.replaceChildren(...(shown.length ? pageView.items.map(a => cardFor(a, state)) : [empty(clear)]));
       renderPagination(pageView.page, pageView.total);
     }
@@ -270,14 +304,13 @@
     if (a.editions) meta.append(el('span', null, a.editions.length + ' 个版本'));
     else if (a.pages) meta.append(el('span', null, a.pages + ' 页' + (a.paperSize ? ' ' + a.paperSize : '')));
     meta.append(el('span', null, a.format || 'PDF'));
-    info.replaceChildren(el('p', 'label', a.category), el('h1', null, a.title), meta, tagList(a, true),
+    info.replaceChildren(el('p', 'label', a.exam ? '考试试卷' : '资料'), el('h1', null, a.title), meta, factList(a, true),
       el('h2', null, '资料简介'), el('p', null, a.description || a.summary));
     if (a.source) info.append(el('p', 'detail-source', a.source));
     if (a.editions) info.append(el('h2', null, '试卷版本'));
     for (const version of a.editions || [a]) info.append(downloadBox(version, a.id));
     info.append(el('p', 'mobile-note', '如果微信内无法预览或保存，请用右上角菜单在浏览器中打开。'));
   }
-  const mode = document.body.dataset.view;
   if (mode === 'detail') {
     const from = writeState(readState(new URLSearchParams(location.search).get('from') || ''));
     const back = new URL(root.href);

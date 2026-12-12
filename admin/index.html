@@ -6,9 +6,10 @@
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light">
 <title>资料管理 · 白菜数理</title>
-<link rel="stylesheet" href="style.css">
-<script defer src="core.js"></script>
-<script defer src="editor.js"></script>
+<link rel="stylesheet" href="style.css?v=exam1">
+<script defer src="../assets/site.js?v=exam1"></script>
+<script defer src="core.js?v=exam1"></script>
+<script defer src="editor.js?v=exam1"></script>
 </head>
 <body>
 <header class="site"><div class="wrap nav"><a href="../">白菜数理 <small>资料库</small></a><a href="../">返回读者端 ↗</a></div></header>
@@ -23,7 +24,7 @@
   <div class="layout">
     <section class="panel directory" aria-labelledby="directory-title">
       <div class="section-head"><h2 id="directory-title">资料目录</h2><button type="button" id="add" disabled>新增资料</button></div>
-      <label class="filter">查找资料<input type="search" id="filter" placeholder="按标题、编号或标签"></label>
+      <label class="filter">查找资料<input type="search" id="filter" placeholder="按标题、编号或试卷信息"></label>
       <ul id="catalog"></ul>
       <label class="import">没有连上目录？可导入已有的 catalog.json<input type="file" id="import" accept=".json,application/json"></label>
     </section>
@@ -32,12 +33,22 @@
       <form id="editor">
         <fieldset id="fields" disabled>
           <div class="fields">
-            <label>标题<input name="title" required maxlength="120" placeholder="例如 海淀高三期中数学"></label>
-            <label>分类<input name="category" required maxlength="40" list="categories" placeholder="例如 高中数学"></label>
-            <datalist id="categories"></datalist>
+            <label>资料类型<select name="kind"><option value="exam">试卷</option><option value="other">其他资料</option></select></label>
+            <label id="manual-title" hidden>标题<input name="title" maxlength="120" placeholder="例如 对勾函数讲义"></label>
+            <div id="exam-fields" class="wide fields">
+              <label>考试年份<input name="year" inputmode="numeric" pattern="[1-9][0-9]{3}" maxlength="4" placeholder="例如 2026"></label>
+              <label>地点<input name="location" maxlength="24" list="exam-locations" placeholder="例如 海淀"></label>
+              <label>年级<input name="grade" maxlength="24" list="exam-grades" placeholder="例如 高三"></label>
+              <label>阶段<input name="stage" maxlength="24" list="exam-stages" placeholder="例如 期中"></label>
+              <label>学科<input name="subject" maxlength="24" list="exam-subjects" placeholder="例如 数学"></label>
+              <div class="generated-title wide"><span>自动标题</span><output id="generated-title">填好试卷信息后生成</output><small>高考和高考模拟归为高三，标题省略「高三」。</small></div>
+            </div>
+            <datalist id="exam-locations"></datalist>
+            <datalist id="exam-grades"></datalist>
+            <datalist id="exam-stages"></datalist>
+            <datalist id="exam-subjects"></datalist>
             <label>资料编号<input name="id" required maxlength="80" pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="2026-haidian-math" spellcheck="false"><small>编号用于生成固定链接，保存后不可改。</small></label>
             <label>收录日期<input name="dateAdded" type="date" required></label>
-            <label class="wide">标签<input name="tags" placeholder="期中试卷，导数"><small>用逗号分隔。</small></label>
             <label class="wide">列表简介<textarea required name="summary" maxlength="300" rows="2"></textarea></label>
             <label class="wide">详细介绍（选填）<textarea name="description" maxlength="2400" rows="3"></textarea></label>
             <label class="wide">来源（选填）<input name="source" maxlength="400"></label>
