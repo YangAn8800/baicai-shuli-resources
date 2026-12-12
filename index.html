@@ -8,7 +8,7 @@
 <meta name="description" content="白菜数理公开资料库。按标题、科目、标签查找高中数理试卷、讲义与解答。">
 <title>白菜数理 · 资料库</title>
 <link rel="icon" type="image/svg+xml" href="./assets/book.svg?v=blue1">
-<link rel="stylesheet" href="./assets/site.css?v=blue1">
+<link rel="stylesheet" href="./assets/site.css?v=blue2">
 <script src="./assets/site.js?v=blue1" defer></script>
 </head>
 <body data-view="list">
@@ -26,33 +26,8 @@
   </div>
 </header>
 <main id="main" tabindex="-1" class="wrap">
-<section class="hero" aria-labelledby="intro-title">
-  <div class="hero-content">
-    <p class="kicker"><span aria-hidden="true"></span> 白菜数理 · 学习资料</p>
-    <h1 id="intro-title">白菜数理资料库</h1>
-    <p class="hero-summary">集中查找试卷、专题讲义和逐题解答。<br>在线预览，或下载 PDF 打印练习。</p>
-    <a class="button hero-link" href="#library">浏览资料 <span aria-hidden="true">↓</span></a>
-  </div>
-  <div class="hero-graphic" aria-hidden="true">
-    <svg viewBox="0 0 405 245" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <pattern id="mesh" x="200" y="115" width="29" height="29" patternUnits="userSpaceOnUse"><path d="M29 0H0v29" stroke="#c9e2ff" stroke-opacity=".2"/></pattern>
-        <linearGradient id="plot" x1="44" y1="233" x2="366" y2="14" gradientUnits="userSpaceOnUse"><stop stop-color="#78d6ff"/><stop offset="1" stop-color="#e4f5ff"/></linearGradient>
-      </defs>
-      <rect x="12" y="10" width="381" height="221" rx="20" fill="#102956" fill-opacity=".45" stroke="#c5dcff" stroke-opacity=".28"/>
-      <path fill="url(#mesh)" d="M30 24h345v185H30z"/>
-      <path d="M43 115h321m-8-4 8 4-8 4M200 199V32m-4 8 4-8 4 8" stroke="#c7deff" stroke-opacity=".66" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M49.2 28Q200 260 350.8 28" stroke="url(#plot)" stroke-width="3" stroke-linecap="round"/>
-      <path d="M200 144h75.4V115" stroke="#c2deff" stroke-opacity=".6" stroke-dasharray="3 5"/>
-      <circle cx="200" cy="144" r="4" fill="#c2e9ff"/><circle cx="275.4" cy="115" r="4" fill="#c2e9ff"/>
-      <g fill="#d9e9ff" font-family="Georgia,serif" font-size="15" font-style="italic">
-        <text x="368" y="107">x</text><text x="209" y="35">y</text><text x="44" y="207">y = x² − 1</text>
-      </g>
-    </svg>
-  </div>
-</section>
 <section class="library" id="library" aria-labelledby="library-title">
-  <div class="library-head"><div><p class="label">资料目录</p><h2 id="library-title">查找资料</h2></div><p id="collection-count" class="library-total" hidden></p></div>
+  <div class="library-head"><div><p class="label">资料目录</p><h1 id="library-title">查找资料</h1></div><p id="collection-count" class="library-total" hidden></p></div>
   <div class="filters" id="controls" hidden>
     <label class="sr-only" for="search">搜索标题、科目或标签</label><div class="searchbox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5" stroke="currentColor" stroke-width="1.7"/><path d="m15 15 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input id="search" type="search" placeholder="搜标题、科目或标签" autocomplete="off" maxlength="100"></div>
     <div class="facet-row"><span class="facet-label" id="category-label">分类</span><div class="chips" id="categories" role="group" aria-labelledby="category-label"></div></div>
