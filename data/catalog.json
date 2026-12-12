@@ -75,5 +75,51 @@
       "stage": "期中",
       "subject": "数学"
     }
+  },
+  {
+    "id": "2026-haidian-senior3-midterm-physics",
+    "title": "2026海淀高三期中物理",
+    "category": "高中物理",
+    "tags": [
+      "期中试卷",
+      "试卷",
+      "逐题解答"
+    ],
+    "dateAdded": "2026-12-13",
+    "summary": "海淀高三上学期期中物理，含无答案版和逐题解答版，18 张题图均为矢量重绘。",
+    "description": "海淀区 2026—2027 学年第一学期期中练习，2026 年 11 月。全卷 18 题，满分 100 分，限时 90 分钟。无答案版 8 页，适合打印练习；逐题解答版 12 页，每题后附解答。",
+    "source": "试题来源：海淀区 2026—2027 学年第一学期期中练习（高三物理），据北京高考在线所载版本重排。",
+    "badge": "PDF",
+    "format": "PDF",
+    "pages": 12,
+    "bytes": 315065,
+    "file": "files/2026-haidian-senior3-midterm-physics.pdf",
+    "downloadName": "2026海淀高三期中物理_逐题解答版.pdf",
+    "paperSize": "A4",
+    "editions": [
+      {
+        "label": "无答案版",
+        "file": "files/2026-haidian-senior3-midterm-physics-paper.pdf",
+        "pages": 8,
+        "paperSize": "A4",
+        "bytes": 279619,
+        "downloadName": "2026海淀高三期中物理_无答案版.pdf"
+      },
+      {
+        "label": "逐题解答版",
+        "file": "files/2026-haidian-senior3-midterm-physics.pdf",
+        "pages": 12,
+        "paperSize": "A4",
+        "bytes": 315065,
+        "downloadName": "2026海淀高三期中物理_逐题解答版.pdf"
+      }
+    ],
+    "exam": {
+      "year": "2026",
+      "location": "海淀",
+      "grade": "高三",
+      "stage": "期中",
+      "subject": "物理"
+    }
   }
 ]
