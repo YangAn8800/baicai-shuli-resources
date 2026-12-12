@@ -4,43 +4,74 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f3f7ff">
 <meta name="description" content="白菜数理公开资料库。按标题、科目、标签查找高中数理试卷、讲义与解答。">
 <title>白菜数理 · 资料库</title>
-<link rel="icon" type="image/svg+xml" href="./assets/book.svg">
-<link rel="stylesheet" href="./assets/site.css">
-<script src="./assets/site.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="./assets/book.svg?v=blue1">
+<link rel="stylesheet" href="./assets/site.css?v=blue1">
+<script src="./assets/site.js?v=blue1" defer></script>
 </head>
-<body data-view="list"><header class="site-header"><div class="wrap header-layout"><a class="brand" href="./" aria-label="白菜数理资料库首页"><span class="brand-glyph" aria-hidden="true">∑</span><span>白菜数理<small>公开资料站</small></span></a><nav class="header-nav" aria-label="网站导航"><a class="header-link" href="./">资料库</a><a class="header-link contact-link" href="#contact">联系微信</a></nav></div></header>
-<main class="wrap">
+<body data-view="list">
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
+  <div class="wrap header-layout">
+    <a class="brand" href="./" aria-label="白菜数理资料库首页">
+      <img src="./assets/book.svg?v=blue1" width="40" height="40" alt="">
+      <span>白菜数理<small>公开资料库</small></span>
+    </a>
+    <nav class="header-nav" aria-label="网站导航">
+      <a class="header-link" href="./" aria-current="page">资料库</a>
+      <a class="header-link" href="./contact/">联系方式</a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1" class="wrap">
 <section class="hero" aria-labelledby="intro-title">
-  <div class="hero-content"><p class="kicker">白菜数理 · 学习资料</p><h1 id="intro-title">资料库</h1><p>试卷、讲义与逐题解答。<br>按标题、科目或标签查找，打开详情可预览或下载。</p><a class="button hero-link" href="#library">浏览资料</a></div>
-  <div class="hero-graphic"><svg viewBox="0 0 390 250" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<defs><pattern id="mesh" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" stroke="#bcd5bc" stroke-opacity=".19"/></pattern></defs>
-<rect x="25" y="14" width="340" height="218" fill="url(#mesh)" rx="15"/>
-<path d="M27 185h330M138 229V17" stroke="#ecedda" stroke-opacity=".42"/>
-<path d="M34 205c42-8 72-30 102-39 28-8 55 16 84 8 41-11 40-89 125-132" stroke="#b3d0af" stroke-opacity=".85" stroke-width="2" stroke-dasharray="5 7"/>
-<path d="M45 32c32 76 65 127 117 146 45 16 72-18 103-68 27-43 48-65 78-80" stroke="#f1ca94" stroke-width="3.5" stroke-linecap="round"/>
-<path d="M210 177v-51h47" stroke="#f1ca94" stroke-opacity=".57" stroke-dasharray="4 5"/>
-<circle cx="210" cy="177" r="5" fill="#f1ca94"/><circle cx="257" cy="126" r="5" fill="#f1ca94"/>
-<text x="346" y="174" fill="#dfedd9" font-size="15" font-family="Georgia,serif" font-style="italic">x</text><text x="148" y="33" fill="#dfedd9" font-size="15" font-family="Georgia,serif" font-style="italic">y</text>
-</svg></div>
+  <div class="hero-content">
+    <p class="kicker"><span aria-hidden="true"></span> 白菜数理 · 学习资料</p>
+    <h1 id="intro-title">白菜数理资料库</h1>
+    <p class="hero-summary">集中查找试卷、专题讲义和逐题解答。<br>在线预览，或下载 PDF 打印练习。</p>
+    <a class="button hero-link" href="#library">浏览资料 <span aria-hidden="true">↓</span></a>
+  </div>
+  <div class="hero-graphic" aria-hidden="true">
+    <svg viewBox="0 0 405 245" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="mesh" x="200" y="115" width="29" height="29" patternUnits="userSpaceOnUse"><path d="M29 0H0v29" stroke="#c9e2ff" stroke-opacity=".2"/></pattern>
+        <linearGradient id="plot" x1="44" y1="233" x2="366" y2="14" gradientUnits="userSpaceOnUse"><stop stop-color="#78d6ff"/><stop offset="1" stop-color="#e4f5ff"/></linearGradient>
+      </defs>
+      <rect x="12" y="10" width="381" height="221" rx="20" fill="#102956" fill-opacity=".45" stroke="#c5dcff" stroke-opacity=".28"/>
+      <path fill="url(#mesh)" d="M30 24h345v185H30z"/>
+      <path d="M43 115h321m-8-4 8 4-8 4M200 199V32m-4 8 4-8 4 8" stroke="#c7deff" stroke-opacity=".66" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M49.2 28Q200 260 350.8 28" stroke="url(#plot)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M200 144h75.4V115" stroke="#c2deff" stroke-opacity=".6" stroke-dasharray="3 5"/>
+      <circle cx="200" cy="144" r="4" fill="#c2e9ff"/><circle cx="275.4" cy="115" r="4" fill="#c2e9ff"/>
+      <g fill="#d9e9ff" font-family="Georgia,serif" font-size="15" font-style="italic">
+        <text x="368" y="107">x</text><text x="209" y="35">y</text><text x="44" y="207">y = x² − 1</text>
+      </g>
+    </svg>
+  </div>
 </section>
 <section class="library" id="library" aria-labelledby="library-title">
-  <div class="library-head"><div><p class="label">资料目录</p><h2 id="library-title">查找资料</h2></div><p id="collection-count" class="library-total">已收录 1 份</p></div>
+  <div class="library-head"><div><p class="label">资料目录</p><h2 id="library-title">查找资料</h2></div><p id="collection-count" class="library-total" hidden></p></div>
   <div class="filters" id="controls" hidden>
     <label class="sr-only" for="search">搜索标题、科目或标签</label><div class="searchbox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5" stroke="currentColor" stroke-width="1.7"/><path d="m15 15 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input id="search" type="search" placeholder="搜标题、科目或标签" autocomplete="off" maxlength="100"></div>
     <div class="facet-row"><span class="facet-label" id="category-label">分类</span><div class="chips" id="categories" role="group" aria-labelledby="category-label"></div></div>
     <div class="facet-row"><span class="facet-label" id="tag-label">标签</span><div class="chips" id="tags" role="group" aria-labelledby="tag-label"></div></div>
     <button class="reset-link" id="reset" type="button" hidden>清除筛选</button>
   </div>
-  <div class="result-bar"><p id="result-count" role="status" aria-live="polite">共 1 份资料</p><label for="sort" id="sort-wrap" hidden>排序 <select id="sort"><option value="newest">最新收录</option><option value="oldest">最早收录</option><option value="title">按标题</option></select></label></div>
+  <div class="result-bar" tabindex="-1"><p id="result-count" role="status" aria-live="polite"></p><label for="sort" id="sort-wrap" hidden>排序 <select id="sort"><option value="newest">最新收录</option><option value="oldest">最早收录</option><option value="title">按标题</option></select></label></div>
   <div class="cards" id="results">
+    <a class="card" href="./detail.html?id=2026-haidian-senior3-midterm-math"><span class="card-icon" aria-hidden="true"><span>PDF</span></span><div class="card-main"><p class="card-meta"><span>高中数学</span><time datetime="2026-12-12">2026-12-12</time></p><h3>2026 年北京海淀高三上学期期中数学</h3><p>海淀区高三期中练习，提供无答案卷与逐题解答卷。均为无水印的 A4 重排版。</p><div class="card-tags"><span>期中试卷</span><span>逐题解答</span></div></div><span class="card-link">查看详情</span></a>
     <a class="card" href="./2021-math/"><span class="card-icon" aria-hidden="true"><span>PDF</span></span><div class="card-main"><p class="card-meta"><span>高中数学</span><time datetime="2026-12-08">2026-12-08</time></p><h3>2021 数学模拟演练卷逐题解答</h3><p>原卷 22 题，逐题附解答。7 页 A4，适合打印对照。</p><div class="card-tags"><span>高考模拟</span><span>试卷</span><span>逐题解答</span></div></div><span class="card-link">查看详情</span></a>
   </div>
+  <nav class="pagination" id="pagination" aria-label="资料分页" hidden></nav>
   <p class="load-note" id="load-note" hidden></p>
   <noscript><p class="load-note">打开 JavaScript 后可使用搜索、分类和标签；仍可以直接打开上面的资料。</p></noscript>
 </section>
-<section id="contact" class="contact-card" aria-labelledby="contact-title">
-  <div class="contact-copy"><p class="label">联系</p><h2 id="contact-title">联系微信</h2><p>资料打不开、答案有疑问，或发现题解有误？可以在微信上联系白菜。</p><p class="contact-tip">用微信扫一扫；在微信内打开本页时，也可长按二维码识别。</p><a href="./assets/wechat-contact.jpg" target="_blank" rel="noopener" class="contact-original">查看微信二维码原图（新标签页）</a></div>
-  <div class="contact-qr"><img src="./assets/wechat-contact.jpg" alt="微信联系人「白菜」的二维码" width="924" height="1367" loading="lazy" decoding="async"></div>
-</section></main><footer class="site-footer"><div class="wrap footer-inner"><span>白菜数理</span><span>试卷、讲义与逐题解答的公开资料库</span></div></footer></body></html>
+</main>
+<footer class="site-footer" id="contact">
+  <div class="wrap footer-inner">
+    <span>白菜数理 <small>· 公开资料库</small></span>
+    <a href="./contact/">联系方式 <span aria-hidden="true">↗</span></a>
+  </div>
+</footer></body></html>

@@ -2,6 +2,7 @@
 (() => {
   'use strict';
   const LIMIT = 100;
+  const PER_PAGE = 8;
   const validSort = new Set(['newest', 'oldest', 'title']);
   const collator = new Intl.Collator('zh-CN', { numeric: true });
   const clean = (s) => String(s ?? '').trim();
@@ -10,7 +11,9 @@
     && s.split('/').every((p, n, parts) => (p && p !== '.' && p !== '..') || (!p && n === parts.length - 1));
   function readState(input) {
     const p = new URLSearchParams(input);
+    const page = Number(p.get('page'));
     return {
+      page: Number.isSafeInteger(page) && page >= 1 ? page : 1,
       q: clean(p.get('q')).slice(0, LIMIT),
       category: clean(p.get('category')).slice(0, LIMIT),
       tag: clean(p.get('tag')).slice(0, LIMIT),
@@ -24,6 +27,7 @@
     if (s.category) p.set('category', s.category);
     if (s.tag) p.set('tag', s.tag);
     if (s.sort !== 'newest') p.set('sort', s.sort);
+    if (s.page > 1) p.set('page', String(s.page));
     return p.toString();
   }
   function validDate(date) {
@@ -69,8 +73,14 @@
       return (state.sort === 'oldest' ? -recent : recent) || alphabet || a.id.localeCompare(b.id);
     });
   }
+  function paginate(items, requestedPage) {
+    const total = Math.max(1, Math.ceil(items.length / PER_PAGE));
+    const page = Math.min(total, Math.max(1, Number.isSafeInteger(requestedPage) ? requestedPage : 1));
+    const offset = (page - 1) * PER_PAGE;
+    return {page, total, items: items.slice(offset, offset + PER_PAGE)};
+  }
   if (typeof module === 'object' && module.exports) {
-    module.exports = { readState, writeState, readCatalog, filterCatalog, safePart };
+    module.exports = { readState, writeState, readCatalog, filterCatalog, paginate, safePart };
     return;
   }
 
@@ -127,6 +137,7 @@
   function listView(data) {
     const input = byId('search'), sort = byId('sort'), results = byId('results');
     const reset = byId('reset'), counts = byId('result-count');
+    const pager = byId('pagination');
     const categories = [...new Set(data.map((a) => a.category))].sort(collator.compare);
     const tags = [...new Set(data.flatMap((a) => a.tags))].sort(collator.compare);
     const restore = () => {
@@ -148,21 +159,55 @@
       }
       return box;
     }
+    function updateUrl(method) {
+      const here = new URL(location.href);
+      here.search = writeState(state);
+      if (here.href !== location.href) history[method](null, '', here.href);
+    }
+    function turnPage(page) {
+      state.page = page;
+      updateUrl('pushState');
+      render();
+      counts.parentElement.focus({preventScroll: true});
+      counts.parentElement.scrollIntoView({block: 'start'});
+    }
+    function renderPagination(page, total) {
+      if (!pager) return;
+      pager.hidden = total <= 1;
+      pager.replaceChildren();
+      if (pager.hidden) return;
+      function move(label, target, disabled) {
+        const button = el('button', null, label);
+        button.type = 'button';
+        button.disabled = disabled;
+        button.addEventListener('click', () => turnPage(target));
+        return button;
+      }
+      const position = el('span', null, '第 ' + page + ' / ' + total + ' 页');
+      position.setAttribute('aria-current', 'page');
+      pager.append(move('上一页', page - 1, page === 1), position,
+        move('下一页', page + 1, page === total));
+    }
     function render(updateInput = false) {
       const shown = filterCatalog(data, state);
-      counts.textContent = shown.length === data.length ? '共 ' + data.length + ' 份资料'
+      const pageView = paginate(shown, state.page);
+      if (pageView.page !== state.page) {
+        state.page = pageView.page;
+        updateUrl('replaceState');
+      }
+      const count = shown.length === data.length ? '共 ' + data.length + ' 份资料'
         : '找到 ' + shown.length + ' 份 · 共 ' + data.length + ' 份资料';
+      counts.textContent = count + (pageView.total > 1 ? ' · 第 ' + pageView.page + ' 页' : '');
       if (updateInput) input.value = state.q;
       sort.value = state.sort;
       reset.hidden = !(state.q || state.category || state.tag || state.sort !== 'newest');
       setCategory(state.category); setTag(state.tag);
-      results.replaceChildren(...(shown.length ? shown.map(a => cardFor(a, state)) : [empty(clear)]));
+      results.replaceChildren(...(shown.length ? pageView.items.map(a => cardFor(a, state)) : [empty(clear)]));
+      renderPagination(pageView.page, pageView.total);
     }
     function change(delta, updateInput = false) {
-      Object.assign(state, delta);
-      const here = new URL(location.href);
-      here.search = writeState(state);
-      history.replaceState(null, '', here.href);
+      Object.assign(state, delta, {page: 1});
+      updateUrl('replaceState');
       render(updateInput);
     }
     function clear() {
@@ -171,7 +216,9 @@
     }
     byId('controls').hidden = false;
     byId('sort-wrap').hidden = false;
-    byId('collection-count').textContent = '已收录 ' + data.length + ' 份';
+    const total = byId('collection-count');
+    total.textContent = '已收录 ' + data.length + ' 份';
+    total.hidden = false;
     input.addEventListener('input', (e) => change({q: e.currentTarget.value.trim().slice(0, LIMIT)}));
     sort.addEventListener('change', (e) => change({sort: e.currentTarget.value}));
     reset.addEventListener('click', clear);
